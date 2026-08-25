@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="100%" height="100%">
+  <defs>
+    <!-- Radiant Golden Crust -->
+    <linearGradient id="goldCrust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="30%" stop-color="#fde047" />
+      <stop offset="70%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Super Golden Cheese -->
+    <linearGradient id="goldCheese" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#fef08a" />
+      <stop offset="60%" stop-color="#facc15" />
+      <stop offset="90%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+
+    <!-- Crimson Golden Pepperoni -->
+    <radialGradient id="goldPep" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="30%" stop-color="#ef4444" />
+      <stop offset="80%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#450a0a" />
+    </radialGradient>
+
+    <!-- Glowing Filter -->
+    <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#facc15" flood-opacity="0.9" />
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <g filter="url(#goldGlow)">
+    <!-- Golden Base Crust -->
+    <path d="M 12,46 Q 100,68 188,46 L 108,232 Q 100,238 92,232 Z" fill="#b45309" />
+
+    <!-- Melted Radiant Golden Cheese Body -->
+    <path d="M 16,42 Q 100,64 184,42 L 106,226 Q 100,234 94,226 Z" fill="url(#goldCheese)" stroke="#fde047" stroke-width="2" />
+
+    <!-- Cheese Drip -->
+    <path d="M 94,226 Q 100,242 103,228 Q 104,215 106,226 Z" fill="#ffffff" />
+
+    <!-- Golden Top Crust -->
+    <path d="M 8,42 Q 100,68 192,42 Q 198,30 188,18 Q 100,42 12,18 Q 2,30 8,42 Z" fill="url(#goldCrust)" stroke="#fde047" stroke-width="2.5" />
+    
+    <!-- Sparkle Diamonds on Crust -->
+    <circle cx="50" cy="30" r="4" fill="#ffffff" />
+    <circle cx="100" cy="38" r="5" fill="#ffffff" />
+    <circle cx="150" cy="30" r="4" fill="#ffffff" />
+
+    <!-- Golden Pepperonis -->
+    <g>
+      <circle cx="75" cy="85" r="22" fill="url(#goldPep)" stroke="#fde047" stroke-width="2" />
+      <circle cx="68" cy="78" r="3" fill="#ffffff" opacity="0.9" />
+    </g>
+
+    <g>
+      <circle cx="130" cy="100" r="24" fill="url(#goldPep)" stroke="#fde047" stroke-width="2" />
+      <circle cx="122" cy="92" r="3.5" fill="#ffffff" opacity="0.9" />
+    </g>
+
+    <g>
+      <circle cx="98" cy="160" r="20" fill="url(#goldPep)" stroke="#fde047" stroke-width="2" />
+      <circle cx="92" cy="154" r="3" fill="#ffffff" opacity="0.9" />
+    </g>
+
+    <!-- Star Sparkles Over Slice -->
+    <polygon points="120,60 123,68 131,71 123,74 120,82 117,74 109,71 117,68" fill="#ffffff" />
+    <polygon points="60,130 62,135 67,137 62,139 60,144 58,139 53,137 58,135" fill="#ffffff" />
+  </g>
+</svg>

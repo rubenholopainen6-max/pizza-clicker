@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Clicker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍕</text></svg>">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Top Centered Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <!-- Fast World Clock in Top Left Corner (1 Day = 3 Minutes) -->
+                <div class="fast-clock-badge" id="fast-clock-badge"
+                    title="Fast Game Clock • 1 Day = 3 Minutes (480x Speed)">
+                    <span class="fast-clock-icon">🕒</span>
+                    <div class="fast-clock-text-col">
+                        <span id="fast-clock-time" class="fast-clock-time">12:00:00 AM</span>
+                        <small id="fast-clock-day" class="fast-clock-day">Day 1 • ⚡ 3m Day</small>
+                    </div>
+                </div>
+
+                <button id="sound-btn" class="action-btn" title="Toggle Sound">
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-text">Sound</span>
+                </button>
+                <button id="achievements-btn" class="action-btn" title="View Achievements">
+                    <span>🏆</span>
+                    <span id="achievements-badge">0/16</span>
+                </button>
+            </div>
+
+            <!-- Centered Title & Evolution Rank -->
+            <div class="brand-center">
+                <span class="brand-icon">🍕</span>
+                <div class="brand-text-col">
+                    <h1 class="brand-title">Pizza Clicker</h1>
+                    <span class="rank-badge" id="rank-display">👑 Cheesy Novice</span>
+                </div>
+                <span class="brand-icon">🍕</span>
+            </div>
+
+            <div class="header-right">
+                <button id="stats-btn" class="action-btn" title="Pizzeria Stats">
+                    <span>📊</span>
+                    <span>Stats</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Big Center Pizza Frenzy Announcement Overlay -->
+        <div id="frenzy-announcement" class="frenzy-announcement">
+            <span class="frenzy-text">🍕 SECRET PIZZA FRENZY! 🍕</span>
+            <span class="frenzy-sub">20X MULTIPLIER ACTIVE!</span>
+        </div>
+
+        <!-- Floating Secret Gold Slice Target -->
+        <div id="golden-pizza" class="golden-pizza" title="Click the Secret Gold Slice!">
+            <div class="golden-pizza-aura"></div>
+            <img src="golden_slice.svg" alt="Gold Slice" class="golden-slice-img">
+            <span class="golden-pizza-sparkles">✨</span>
+        </div>
+
+        <!-- Falling Frenzy Rain Container -->
+        <div id="frenzy-rain-container" class="frenzy-rain-container"></div>
+
+        <!-- 3-Column Main Game Layout -->
+        <main class="app-layout">
+            <!-- 1. LEFT SIDE: Pizza Arena -->
+            <section class="game-stage" id="game-stage">
+                <!-- Score Dashboard DIRECTLY ABOVE Pizza -->
+                <div class="score-dashboard">
+                    <div class="score-title">
+                        <span>💰</span> MONEY EARNED <span>💰</span>
+                    </div>
+                    <div class="score-counter-wrap">
+                        <span class="currency-symbol">$</span><span id="pizza-count" class="main-counter">1,000</span>
+                    </div>
+                    <div class="stats-subtext">
+                        <span class="rate-badge" title="Money earned per second">
+                            <span>⚡</span> <span id="cps-display">$0.0</span> /s
+                        </span>
+                        <span class="click-power-badge" title="Money earned per click">
+                            <span>👆</span> +<span id="cpc-display">$1</span> /clk
+                        </span>
+                    </div>
+
+                    <!-- Money Frenzy Combo Bar with Bigger Text -->
+                    <div class="fever-meter-container" id="fever-container">
+                        <div class="fever-labels">
+                            <span class="fever-title">
+                                <span>🔥</span> MONEY FRENZY
+                            </span>
+                            <span id="fever-multiplier-text" class="fever-multiplier">x1</span>
+                        </div>
+                        <div class="fever-track">
+                            <div id="fever-fill" class="fever-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THE GIANT CARTOON PIZZA -->
+                <div class="pizza-wrapper" id="pizza-wrapper">
+                    <div class="pizza-glow-aura" id="pizza-aura"></div>
+
+                    <div class="pizza-disc" id="pizza-btn" role="button" tabindex="0" aria-label="Click pizza to bake">
+                        <img src="pizza.jpg" alt="Cartoon Pepperoni Pizza" class="pizza-image" id="pizza-img"
+                            draggable="false">
+                    </div>
+
+                    <!-- Floating Numbers with Pizza Slice behind them -->
+                    <div class="floating-container" id="floating-container"></div>
+                    <canvas class="particle-canvas" id="particle-canvas"></canvas>
+                </div>
+
+                <!-- Small Computer on the Side -->
+                <div id="side-computer-btn" class="side-computer-workstation" role="button" tabindex="0"
+                    title="Click to zoom into the computer!">
+                    <div class="side-pc-desk">
+                        <div class="side-pc-monitor">
+                            <div class="side-pc-screen">
+                                <div class="side-pc-glow"></div>
+                                <span class="side-pc-icon">💻</span>
+                                <span class="side-pc-text">PizzaOS</span>
+                            </div>
+                            <div class="side-pc-neck"></div>
+                            <div class="side-pc-base"></div>
+                        </div>
+                        <div class="side-pc-tower">
+                            <div class="side-pc-slot"></div>
+                            <div class="side-pc-led"></div>
+                        </div>
+                        <div class="side-pc-keyboard"></div>
+                        <div class="side-pc-mouse"></div>
+                    </div>
+                    <div class="side-pc-label">
+                        <span>🖥️ Pizzeria PC</span>
+                        <small>Click to Zoom In</small>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- FULLSCREEN COMPUTER SCREEN -->
+    <div class="fullscreen-computer-container" id="fullscreen-computer">
+        <div class="computer-screen-wrapper blank-white-screen" id="computer-screen-wrapper">
+            <!-- MONEY BADGE IN TOP LEFT CORNER OF COMPUTER DESKTOP -->
+            <div class="computer-money-badge" id="desktop-money-badge" title="Your Current Pizza Balance">
+                <div class="computer-money-icon-wrap">
+                    <span>💰</span>
+                </div>
+                <div class="computer-money-info">
+                    <span class="computer-money-label">YOUR MONEY</span>
+                    <span class="computer-money-val" id="desktop-money-val">$1,000</span>
+                </div>
+            </div>
+
+            <!-- CLOCK BADGE IN TOP OF COMPUTER DESKTOP -->
+            <div class="fast-clock-badge comp-clock-badge" title="Fast Game Clock • 1 Day = 3 Minutes (480x Speed)">
+                <span class="fast-clock-icon">🕒</span>
+                <div class="fast-clock-text-col">
+                    <span class="fast-clock-time comp-clock-time">12:00:00 AM</span>
+                    <small class="fast-clock-day comp-clock-day">Day 1 • ⚡ 3m Day</small>
+                </div>
+            </div>
+
+            <!-- THE X IN THE TOP CORNER (EXITS COMPUTER BACK TO CLICKER) -->
+            <button class="computer-close-x" id="computer-close-x-btn" aria-label="Close computer and return to clicker"
+                title="Return to Pizza Clicker (Esc)">
+                &times;
+            </button>
+
+            <!-- INSIDE THE COMPUTER: BLUE 2D CUBES (HIRING & CLICK UPGRADES) -->
+            <div class="computer-desktop-content">
+                <!-- 1. HIRING CUBE -->
+                <div id="hiring-cube-btn" class="hiring-cube-widget in-computer" role="button" tabindex="0"
+                    title="Hiring - Click to open!">
+                    <div class="hiring-cube-box">
+                        <!-- Small White Human Figure -->
+                        <div class="hiring-human-figure">
+                            <svg viewBox="0 0 24 32" width="30" height="40" fill="#ffffff">
+                                <!-- Head -->
+                                <circle cx="12" cy="5" r="4.5" />
+                                <!-- Torso & Arms -->
+                                <rect x="9.5" y="11" width="5" height="10" rx="2" />
+                                <rect x="5" y="11.5" width="3.5" height="8" rx="1.7" />
+                                <rect x="15.5" y="11.5" width="3.5" height="8" rx="1.7" />
+                                <!-- Legs -->
+                                <rect x="8" y="20" width="3.5" height="9" rx="1.7" />
+                                <rect x="12.5" y="20" width="3.5" height="9" rx="1.7" />
+                            </svg>
+                        </div>
+                        <div class="hiring-cube-text">HIRING</div>
+                    </div>
+                    <div class="hiring-cube-badge">
+                        <span>👔 Hiring Office</span>
+                        <small>Click to Open</small>
+                    </div>
+                </div>
+
+                <!-- 2. CLICK UPGRADES CUBE -->
+                <div id="click-upgrades-cube-btn" class="hiring-cube-widget in-computer" role="button" tabindex="0"
+                    title="Click Upgrades - Click to open!">
+                    <div class="hiring-cube-box">
+                        <!-- White Cursor Image / SVG -->
+                        <div class="click-cursor-figure">
+                            <svg viewBox="0 0 24 24" width="32" height="38" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2">
+                                <path d="M4 2 L4 20 L9.5 15.5 L14.5 24 L17.5 22 L12.5 14 L19 14 Z"/>
+                            </svg>
+                        </div>
+                        <div class="hiring-cube-text click-upgrades-cube-title">CLICK<br>UPGRADES</div>
+                    </div>
+                    <div class="hiring-cube-badge">
+                        <span>👆 Click Upgrades</span>
+                        <small>Click to Open</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIGHT RED CLICK UPGRADES SCREEN (OPENS WHEN CLICK UPGRADES CUBE IS CLICKED) -->
+            <div class="click-upgrades-subscreen-overlay blank-light-red-screen" id="click-upgrades-subscreen">
+                <!-- MONEY BADGE IN TOP LEFT CORNER -->
+                <div class="computer-money-badge click-upgrades-top-badge" id="click-upgrades-money-badge"
+                    title="Your Current Pizza Balance">
+                    <div class="computer-money-icon-wrap">
+                        <span>💰</span>
+                    </div>
+                    <div class="computer-money-info">
+                        <span class="computer-money-label">YOUR MONEY</span>
+                        <span class="computer-money-val" id="click-upgrades-money-val">$1,000</span>
+                    </div>
+                </div>
+
+                <!-- THE RED X IN TOP CORNER TO GO BACK -->
+                <button class="hiring-subscreen-close-x" id="click-upgrades-subscreen-close-btn"
+                    aria-label="Close and go back" title="Go Back (Esc)">
+                    &times;
+                </button>
+
+                <!-- 15 CLICK UPGRADES STORE CONTENT -->
+                <div class="hiring-tab-container click-upgrades-tab-container">
+                    <div class="hiring-tab-header click-upgrades-tab-header">
+                        <h2>👆 15 Pizzeria Click Upgrades</h2>
+                        <p>Upgrade manual pizza baking strength • Max Level 10 per Upgrade • Price doubles (2x) each level!</p>
+                        <div class="click-power-summary-pill" id="click-power-summary-pill">
+                            <span>Current Tap Power: <strong id="store-cpc-display">+$1 / click</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Buy Amount Multiplier Selector -->
+                    <div class="click-mult-container">
+                        <span class="mult-label">Buy Amount:</span>
+                        <div class="mult-btn-group" id="click-mult-btn-group">
+                            <button class="mult-btn active" data-mult="1">x1</button>
+                            <button class="mult-btn" data-mult="5">x5</button>
+                            <button class="mult-btn" data-mult="10">x10</button>
+                            <button class="mult-btn" data-mult="max">MAX</button>
+                        </div>
+                    </div>
+
+                    <!-- 15 Click Upgrade Cards Grid -->
+                    <div class="click-upgrades-grid" id="click-upgrades-grid">
+                        <!-- Populated dynamically via game.js for all 15 upgrades -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- HIRING TAB (INSIDE THE COMPUTER WITH 15 FACES) -->
+            <div class="hiring-subscreen-overlay" id="hiring-subscreen">
+                <!-- MONEY BADGE IN TOP LEFT CORNER OF HIRING SCREEN -->
+                <div class="computer-money-badge hiring-top-badge" id="hiring-money-badge"
+                    title="Your Current Pizza Balance">
+                    <div class="computer-money-icon-wrap">
+                        <span>💰</span>
+                    </div>
+                    <div class="computer-money-info">
+                        <span class="computer-money-label">YOUR MONEY</span>
+                        <span class="computer-money-val" id="hiring-money-val">$1,000</span>
+                    </div>
+                </div>
+
+                <!-- THE RED X IN TOP CORNER TO GO BACK -->
+                <button class="hiring-subscreen-close-x" id="hiring-subscreen-close-btn"
+                    aria-label="Close hiring and go back" title="Go Back (Esc)">
+                    &times;
+                </button>
+
+                <!-- 35 CHEFS ROSTER WITH STAR RATINGS (1 - 5 STARS) -->
+                <div class="hiring-tab-container">
+                    <div class="hiring-tab-header">
+                        <h2>👨‍🍳 Pizzeria Chef Hiring Roster</h2>
+                        <p>35 Candidates Available • Max 5 Staff Members Total • Ranked 1★ to 5★ (Pinnacle: $250B Cost • $1 Trillion/day Revenue)</p>
+                        <div class="hiring-capacity-pill" id="hiring-capacity-pill">
+                            <span id="hiring-capacity-count">👥 Total Staff Hired: 0 / 5 (Max 5 Staff Total) • Daily Net: +$0/day</span>
+                        </div>
+                    </div>
+
+                    <div class="hiring-faces-grid" id="hiring-faces-grid">
+                        <!-- Populated dynamically via game.js for all 15 chefs -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Achievements Modal -->
+    <div class="modal-backdrop" id="achievements-modal">
+        <div class="modal-card modal-card-large">
+            <div class="modal-header">
+                <h3>🏆 Pizzeria Achievements</h3>
+                <button class="modal-close-btn" id="achievements-close-btn">&times;</button>
+            </div>
+            <div class="achievements-bonus-banner">
+                <span>⭐ Achievement Bonus: </span>
+                <strong id="achievement-bonus-pct">+0% Production Multiplier</strong>
+            </div>
+            <div class="achievements-grid" id="achievements-grid">
+                <!-- Dynamically populated via game.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Modal -->
+    <div class="modal-backdrop" id="stats-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>📊 Pizzeria Records</h3>
+                <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Total Money Earned</div>
+                    <div class="stat-val" id="stat-total-pizzas">$1,000</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Manual Clicks</div>
+                    <div class="stat-val" id="stat-total-clicks">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Click Power</div>
+                    <div class="stat-val" id="stat-click-power">$1</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Money / Sec (CPS)</div>
+                    <div class="stat-val" id="stat-cps">$0.0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Money Frenzies Triggered</div>
+                    <div class="stat-val" id="stat-frenzy-count">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Golden Pizzas Caught</div>
+                    <div class="stat-val" id="stat-golden-caught">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Upgrades Purchased</div>
+                    <div class="stat-val" id="stat-upgrades-bought">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Achievements Unlocked</div>
+                    <div class="stat-val" id="stat-achievements-count">0 / 16</div>
+                </div>
+            </div>
+            <button class="danger-btn" id="reset-game-btn">🗑️ Reset Save Data</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
